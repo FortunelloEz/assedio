@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ChiudiPartita from '../../ChiudiPartita'
-import Stemma from '../arte/Stemma'
+import Logo from '../arte/Logo'
 import { MAPPA } from '../dati/mappe'
 import Icona from '../icone'
 import { costruisci, migliora } from '../motore/comandi'
@@ -49,7 +49,7 @@ export default function Ingresso({ partita, record, opzioni, onNav, onGioca, onA
       <div className="as-ingresso-velo" aria-hidden="true" />
       {onTornaHub && <button type="button" className="as-indietro as-ingresso-via" onClick={onTornaHub}><Icona n="indietro" misura={16} />Giochi</button>}
       <div className="as-ingresso-menu">
-        <div className="as-insegna"><Stemma misura={58} /><div><h1>Assedio</h1><p>Restiamo in piedi.</p></div></div>
+        <div className="as-insegna"><h1><Logo /></h1><p>Restiamo in piedi.</p></div>
         {partita ? (
           <>
             <Btn tono="rosso" className="as-largo as-grande" onClick={() => onNav('battaglia')}><span>Riprendi<small>{partita.mappa.nome}, {onda ? `ondata ${onda}` : 'prima dell’alba'}</small></span></Btn>
