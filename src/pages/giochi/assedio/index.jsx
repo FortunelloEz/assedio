@@ -20,6 +20,7 @@ import Notte from './schermate/Notte'
 import { Giuramenti, Opzioni, Regole } from './schermate/Pagine'
 
 const Conquista = lazy(() => import('./conquista/Conquista'))
+const Villaggio = lazy(() => import('./villaggio/VillaggioApp'))
 const SUBITO = { replace: true }
 export default function Assedio({ utente, schermo = '', extra = '', record = {}, onRecord, onNav, onTornaHub }) {
   const uid = utente?.id
@@ -39,6 +40,7 @@ export default function Assedio({ utente, schermo = '', extra = '', record = {},
   if (altrove !== null) return <main className="as as-pagina giochi-schermo" />
 
   const comuni = { record, onNav }
+  if (schermo === 'villaggio') return <Suspense fallback={<main className="as">Apro il borgo…</main>}><Villaggio key={uid} uid={uid} extra={extra} onNav={onNav} opzioni={opzioni} /></Suspense>
   if (schermo === 'conquista') return <Suspense fallback={<main className="as">Apro il regno…</main>}><Conquista key={uid} uid={uid} extra={extra} onNav={onNav} opzioni={opzioni} /></Suspense>
   if (schermo === 'battaglia') return <Battaglia key={`${S.mappa.id}${S.seme}${S.conti.riprese}`} S={S} uid={uid} opzioni={opzioni} onOpzioni={setOpzioni} onFine={finita} onEsci={() => onNav('')} onDaCapo={() => inizia(ricetta(S), SUBITO)} foglio={extra} onFoglio={(f, o) => onNav(f ? `battaglia/${f}` : 'battaglia', f ? o : SUBITO)} />
   if (schermo === 'fine') return <Fine S={S} {...comuni} onRiprova={n => { setS(riprova(S, n)); onNav('battaglia', SUBITO) }} onDaCapo={() => inizia(ricetta(S), SUBITO)} />

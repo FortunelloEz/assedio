@@ -1,8 +1,8 @@
 # Assedio
 
-Difesa del castello di Casa Rovere, da soli. Questa copia è solo il gioco.
+Difesa del castello di Casa Rovere, da soli. Assedio include la campagna, Villaggio vivo in tempo reale e Conquista a turni.
 
-Le stelle, le opzioni, la partita aperta e Conquista restano in questo browser. Non c’è un account e non c’è il resto di MyLife.
+Le stelle, le opzioni e le partite della campagna, di Villaggio vivo e di Conquista restano in questo browser.
 
 ## Giocare
 
@@ -22,4 +22,4 @@ npm run build
 
 ## Pubblicazione
 
-Quando il gioco entra in `main`, GitHub lo copia nel repo di MyLife e Vercel pubblica il sito. Passano solo `src/pages/giochi/assedio` e la copertina. Il resto di questa copia resta qui.
+Le modifiche ad Assedio si fanno in questo repository. Quando il gioco entra in `main`, il workflow **Pubblica su Conti** sincronizza `src/pages/giochi/assedio` e la copertina in MyLife, poi Vercel pubblica il sito integrato. La sincronizzazione si ferma se cancellerebbe una modalità già pubblicata. Le regole di lavoro sono in [AGENTS.md](AGENTS.md).

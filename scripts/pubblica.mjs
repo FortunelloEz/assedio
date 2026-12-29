@@ -12,6 +12,7 @@ const CODICE = new Set(['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx'])
 const STILE = new Set(['.css'])
 const SALTA = new Set(['node_modules', '.git', 'dist'])
 const EXTRA = ['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.json', '.css']
+const INGRESSI_MODI = new Set(['villaggio/VillaggioApp.jsx', 'conquista/Conquista.jsx'])
 
 export function pubblica(sorgente, destinazione, opzioni = {}) {
   const scrivi = opzioni.scrivi === true
@@ -32,6 +33,8 @@ export function pubblica(sorgente, destinazione, opzioni = {}) {
     else if (STILE.has(file.est)) controllaStile(file, da, a, giocoDa)
   }
   const piano = confronta(fonti, giocoA, da, a)
+  const modiRimossi = piano.cancellati.filter(rel => INGRESSI_MODI.has(rel))
+  if (modiRimossi.length) throw new Error(`La pubblicazione toglierebbe modalità già presenti in Conti: ${modiRimossi.join(', ')}. Allinea il repo Assedio prima di pubblicare.`)
   if (scrivi) applica(piano, giocoA)
   return {
     aggiunti: piano.aggiunti,

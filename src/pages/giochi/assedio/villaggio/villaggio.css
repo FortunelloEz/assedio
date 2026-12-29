@@ -1,0 +1,470 @@
+/* Assedio · Villaggio vivo — mobile-first 320px/375px nello stile legno e ottone di Assedio. */
+.vl {
+  --oro: #f1c671;
+  --filo: #89613c;
+  --legno: #2c1c13;
+  --pannello: #24160f;
+  --carta: #f3e4c3;
+  --rosso: #8f2330;
+  --verde: #266b47;
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background: #1a110b;
+  color: var(--carta);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Grenze', Georgia, serif;
+}
+
+.vl * {
+  box-sizing: border-box;
+}
+
+.vl button {
+  min-height: 40px;
+  min-width: 40px;
+  border: 1px solid var(--filo);
+  border-radius: 8px;
+  background: #3a2519;
+  color: #ffe6b2;
+  padding: 5px 8px;
+  font-size: 14px;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.vl button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.vl button:active:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.vl button.vl-primario {
+  background: var(--rosso);
+  border-color: #c96874;
+  color: #fff6e0;
+  font-weight: 700;
+}
+
+.vl button.vl-attivo {
+  background: #614122;
+  border-color: var(--oro);
+  color: #fff;
+}
+
+.vl-ingresso {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 12px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vl-header-min {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vl-badge {
+  font-size: 12px;
+  color: #d7bc8a;
+  border: 1px solid #5f4229;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.vl-titolo {
+  text-align: center;
+}
+
+.vl-titolo h1 {
+  font-family: 'Grenze Gotisch Variable', Georgia, serif;
+  font-size: clamp(36px, 11vw, 52px);
+  line-height: 1;
+  color: var(--oro);
+  margin: 4px 0;
+}
+
+.vl-titolo p {
+  font-size: 15px;
+  color: #e2caa0;
+  margin: 0;
+}
+
+.vl-casate {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.vl-casata {
+  text-align: left;
+  padding: 10px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-width: 2px !important;
+}
+
+.vl-casata strong {
+  font-size: 17px;
+  color: #fff2d1;
+}
+
+.vl-casata small {
+  font-size: 12px;
+  color: #e6cea1;
+}
+
+.vl-card {
+  background: linear-gradient(155deg, #3a2417, #24160e);
+  border: 1px solid var(--filo);
+  border-radius: 12px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vl-due {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.vl-tre {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.vl-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Schermata principale del borgo 3D */
+.vl-borgo {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: #1a110b;
+}
+
+.vl-scena-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.vl-tela {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.vl-alto, .vl-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: rgba(24, 14, 9, 0.92);
+  border-bottom: 1px solid var(--filo);
+  padding: max(4px, env(safe-area-inset-top)) 6px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vl-risorse {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.vl-ris {
+  background: rgba(66, 42, 26, 0.85);
+  border: 1px solid #6b4b2e;
+  border-radius: 6px;
+  padding: 2px 3px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.05;
+  color: #dcc398;
+}
+
+.vl-ris b {
+  display: block;
+  font-size: 14px;
+  color: #ffe39a;
+}
+
+.vl-stato-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.vl-stato-riga button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+.vl-barre-vita {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.vl-barra {
+  background: rgba(15, 9, 6, 0.85);
+  border: 1px solid #5c3f26;
+  border-radius: 5px;
+  overflow: hidden;
+  height: 16px;
+  position: relative;
+}
+
+.vl-barra > i {
+  display: block;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.vl-barra > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+.vl-alto { padding: 0; gap: 0; background: transparent; border: 0; }
+.vl-alto .vl-hud-top { position: static; }
+.vl-chip-avviso {
+  position: relative;
+  margin-right: 12px;
+  left: 6px;
+  right: 6px;
+  z-index: 6;
+  background: rgba(143, 35, 48, 0.94);
+  border: 1px solid #f09ba5;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vl-guida {
+  position: absolute;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  left: 6px;
+  right: 6px;
+  z-index: 5;
+  background: rgba(34, 21, 13, 0.92);
+  border: 1px solid var(--oro);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: #ffe9b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vl-guida button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.vl-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(60px + env(safe-area-inset-bottom));
+  z-index: 7;
+  max-height: 46dvh;
+  overflow-y: auto;
+  background: rgba(31, 19, 12, 0.96);
+  border-top: 2px solid var(--oro);
+  padding: 9px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vl-drawer h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--oro);
+}
+
+.vl-griglia-build {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vl-btn-build {
+  text-align: left;
+  padding: 7px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vl-btn-build strong {
+  font-size: 13px;
+  color: #fff2d1;
+}
+
+.vl-btn-build small {
+  font-size: 11px;
+  color: #d9be92;
+}
+
+.vl-nav-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  height: calc(58px + env(safe-area-inset-bottom));
+  padding: 5px 5px max(5px, env(safe-area-inset-bottom));
+  background: rgba(20, 12, 8, 0.96);
+  border-top: 1px solid var(--filo);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.vl-nav-bottom button {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vl-nav-bottom small {
+  font-size: 10px;
+  color: #d9c095;
+}
+
+.vl-overlay-card {
+  position: absolute;
+  inset: auto 8px calc(68px + env(safe-area-inset-bottom)) 8px;
+  max-height: 78dvh;
+  overflow-y: auto;
+  z-index: 10;
+  background: linear-gradient(155deg, #432819, #24150d);
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.vl-overlay-card h3 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--oro);
+}
+
+.vl-overlay-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* Mappa 2D pergamena */
+.vl-mappa-wrap {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 10px 10px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vl-pergamena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  border: 2px solid var(--filo);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 30% 25%, #e8d2a2, #d1b47b 65%, #b59258);
+  overflow: hidden;
+}
+
+.vl-nodo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 40px;
+  min-width: 40px;
+  padding: 3px 6px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.vl-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  padding: 170px 8px 132px;
+  height: 100%;
+  overflow-y: auto;
+}
+.vl-errore {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: #8f2330;
+  color: white;
+  text-align: center;
+  pointer-events: none;
+}
+.vl-drawer > *, .vl-overlay-card > * { flex-shrink: 0; }
+.vl-drawer, .vl-overlay-card { max-width: 600px; margin-inline: auto; }
+.vl-drawer[style] { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.vl-borgo { line-height: 1.2; }

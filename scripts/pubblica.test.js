@@ -75,6 +75,17 @@ it('cancella solo dentro il gioco e toglie la cartella vuota', () => {
   expect(leggi(a, 'src/pages/altro.js')).toBe('resta')
 })
 
+it.each(['villaggio/VillaggioApp.jsx', 'conquista/Conquista.jsx'])('blocca la pubblicazione se sparirebbe %s', ingresso => {
+  const { da, a } = base()
+  indice(da, 'export const dopo = true\n')
+  indice(a, 'export const prima = true\n')
+  gioco(a, ingresso, 'export default function Partita() { return null }\n')
+
+  expect(() => pubblica(da, a, { scrivi: true, minimo: 1 })).toThrow(/toglierebbe modalità già presenti/)
+  expect(leggi(a, 'src/pages/giochi/assedio/index.jsx')).toBe('export const prima = true\n')
+  expect(fs.existsSync(path.join(a, 'src/pages/giochi/assedio', ingresso))).toBe(true)
+})
+
 it('rifiuta un gioco troppo piccolo e non scrive', () => {
   const { da, a } = base()
   indice(da)

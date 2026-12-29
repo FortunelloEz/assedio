@@ -60,7 +60,10 @@ export default function Ingresso({ partita, record, opzioni, onNav, onGioca, onA
           <Btn tono="legno" onClick={() => onNav('campagna')}><span>La campagna<small><Icona n="stella" misura={12} /> {stelleTutte(record)} su {STELLE_MAX}</small></span></Btn>
           <Btn tono="legno" disabled={!notte} onClick={() => onNav('notte')}><span>Senza alba<small>{notte ? (primato ? `Record: ondata ${primato}` : 'Ondate senza fine') : 'Dopo Valdirovo'}</small></span></Btn>
         </div>
-        <Btn className="as-largo" onClick={() => onNav('conquista')}><span>Conquista<small>Quattro casate · Una corona</small></span></Btn>
+        <div className="as-due">
+          <Btn onClick={() => onNav('villaggio')}><span>Villaggio vivo<small>Fai crescere il borgo in tempo reale</small></span></Btn>
+          <Btn tono="legno" onClick={() => onNav('conquista')}><span>Conquista<small>Contendi la corona a turni</small></span></Btn>
+        </div>
         <nav className="as-quattro" aria-label="Altro">
           {[['bestiario', 'libro', 'Bestiario'], ['giuramenti', 'sigillo', 'Giuramenti'], ['regole', 'chiede', 'Regole'], ['opzioni', 'ruota', 'Opzioni']].map(([p, i, t]) => <button key={p} type="button" onClick={() => onNav(p)}><Icona n={i} misura={21} />{t}</button>)}
         </nav>
