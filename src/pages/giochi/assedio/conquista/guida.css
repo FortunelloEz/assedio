@@ -1,0 +1,65 @@
+.cq .cq-turno {
+  flex-wrap: nowrap;
+}
+.cq-turno strong {
+  flex: 1;
+  min-width: 0;
+}
+.cq-ordini {
+  display: flex;
+  gap: 4px;
+}
+.cq-ordini i {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #a47744;
+  border-radius: 50%;
+}
+.cq-ordini .cq-pieno {
+  background: #ffd779;
+  border-color: #ffefc0;
+}
+.cq-dritta {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #67442c;
+}
+.cq .cq-dritta button:not(.as-btn) {
+  flex: 1;
+  text-align: left;
+  color: #ffe9bd;
+  padding: 4px 0;
+}
+.cq .cq-dritta button:last-child {
+  flex: none;
+  width: 42px;
+  text-align: center;
+  font-size: 22px;
+  color: #c9a877;
+}
+.cq-regole > p b {
+  color: var(--oro);
+}
+.cq-pedina.cq-nuova b {
+  box-shadow: 0 0 0 3px #ff8b5e;
+}
+.cq .gd-foglio h2 {
+  color: inherit;
+}
+.cq-segno:not(.cq-pedina),
+.cq-pedina.cq-segno b {
+  outline: 2px solid #ffe08a;
+  outline-offset: 2px;
+  animation: cq-segno 1.8s ease-in-out infinite;
+}
+@keyframes cq-segno {
+  50% {
+    outline-color: #ffe08a40;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cq-segno:not(.cq-pedina),
+  .cq-pedina.cq-segno b {
+    animation: none;
+  }
+}

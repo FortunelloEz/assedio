@@ -1,0 +1,193 @@
+.cq {
+  --oro: #f1c671;
+  --filo: #89613c;
+  background-color: #20150e;
+  font-size: 18px;
+}
+.cq-contenuto {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - env(safe-area-inset-top));
+  background: #20150eb0;
+}
+.cq button:not(.as-btn) {
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid var(--filo);
+  border-radius: 7px;
+  color: #ffe3a9;
+  background: #392419;
+  line-height: 1.15;
+}
+.cq button:disabled {
+  opacity: 0.63;
+}
+.cq button:active:not(:disabled) {
+  filter: brightness(1.25);
+}
+.cq button[aria-pressed='true'],
+.cq button[aria-current] {
+  border-color: var(--oro);
+  background: #644222;
+  color: white;
+}
+.cq h2 {
+  font-size: 25px;
+  line-height: 1.05;
+  font-weight: 600;
+  color: var(--oro);
+}
+.cq small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.16;
+}
+.cq select {
+  padding: 5px;
+  background: #3a261c;
+  color: var(--carta);
+  border: 1px solid var(--filo);
+  border-radius: 6px;
+  min-height: 42px;
+  max-width: 100%;
+}
+.cq input {
+  min-width: 40px;
+  flex: 1;
+  accent-color: var(--oro);
+}
+.cq-riga,
+.cq .cq-riga:not(.as-btn) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.cq header.cq-riga {
+  background: #1b100b;
+  padding: 0 10px;
+  border-bottom: 1px solid #735133;
+}
+.cq header button:not(.as-btn),
+.cq-stato button:not(.as-btn) {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  font-size: 16px;
+  opacity: 1;
+}
+.cq-stato {
+  padding: 0 12px;
+  background: #332015;
+  border-bottom: 2px solid #a47744;
+}
+.cq .cq-stato .cq-risorse {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border-top: 1px solid #67442c;
+  border-radius: 0;
+  color: #e0c49c;
+  padding: 0;
+  align-items: center;
+}
+.cq-risorse b {
+  font-size: 19px;
+  color: #ffdf91;
+}
+.cq-centro {
+  flex: 1;
+}
+.cq-scheda,
+.cq-piano {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.cq-scheda {
+  padding: 16px;
+  background: linear-gradient(120deg, #422919, #281911);
+  border-top: 1px solid var(--filo);
+}
+.cq-scheda > div > p {
+  padding: 7px 0;
+}
+.cq-inizio {
+  text-align: center;
+  gap: 16px;
+  padding: 22px 14px;
+  flex: 1;
+  align-items: stretch;
+  background: radial-gradient(ellipse at top, #57351d, transparent 65%), #21140e;
+}
+.cq-inizio .as-h1 {
+  font-size: clamp(54px, 13vw, 78px);
+}
+.cq-bandiere {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.cq .cq-bandiere button:not(.as-btn) {
+  padding: 0 0 9px;
+  overflow: hidden;
+  font-size: clamp(16px, 4vw, 22px);
+}
+.cq-vessillo,
+.cq-sigillo {
+  display: block;
+  background: url('./casate.webp') var(--x) center / 400% 100% no-repeat;
+}
+.cq-s0 {
+  --x: 0%;
+}
+.cq-s1 {
+  --x: 33.333%;
+}
+.cq-s2 {
+  --x: 66.667%;
+}
+.cq-s3 {
+  --x: 100%;
+}
+.cq-vessillo {
+  width: 100%;
+  aspect-ratio: 3/8;
+  margin-bottom: 6px;
+}
+.cq-riga .cq-vessillo {
+  width: 23px;
+  height: 48px;
+  margin: 0;
+}
+.cq-inizio > .cq-vessillo {
+  width: 92px;
+  margin: auto;
+}
+.cq-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #1c110b;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+  gap: 4px;
+  border-top: 1px solid var(--filo);
+}
+.cq .cq-nav button:not(.as-btn) {
+  font-size: 17px;
+  padding: 6px 1px;
+  min-height: 55px;
+}
+.cq-nav small {
+  color: #e7c894;
+}
+.cq .cq-nav button:last-child {
+  background: #852433;
+  color: #fff6de;
+}

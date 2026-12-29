@@ -1,0 +1,18 @@
+/* La (i) accanto alle cose, uguale in tutti i giochi da tavolo. Ogni gioco le dà i suoi colori con --gd-carta, --gd-inchiostro e --gd-titolo. */
+.gd-riga { display: flex; align-items: center; gap: .35rem; }
+.gd-cosa { flex: 1; min-width: 0; }
+.gd-i { flex: none; width: 2.75rem; height: 2.75rem; margin-right: -.55rem; display: grid; place-items: center; color: inherit; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+.gd-i svg { width: 1.6rem; height: 1.6rem; }
+.gd-i:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.gd-foglio { width: 100%; max-width: 32rem; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 1.3rem 1.3rem 0 0; background: var(--gd-carta, #fff); color: var(--gd-inchiostro, #16181d); overflow-y: auto; overscroll-behavior: contain; text-align: left; }
+.gd-foglio::backdrop { background: rgb(12 10 16 / .62); }
+.gd-foglio[open] { animation: gd-su .2s ease-out; }
+.gd-corpo { padding: 1.5rem 1.2rem calc(1.15rem + env(safe-area-inset-bottom)); }
+.gd-corpo h2 { font: 700 1.5rem/1.15 var(--gd-titolo, inherit); font-weight: var(--gd-peso, 700); color: inherit; margin-bottom: .35rem; text-wrap: balance; }
+.gd-corpo h2:focus { outline: none; }
+.gd-corpo p { margin-top: .8rem; font-size: 1.06rem; font-weight: 450; line-height: 1.45; color: inherit; overflow-wrap: anywhere; text-wrap: pretty; }
+.gd-corpo b { display: block; font-weight: 700; }
+.gd-chiudi { width: 100%; min-height: 3.25rem; margin-top: 1.4rem; border-radius: .9rem; background: var(--gd-inchiostro, #16181d); color: var(--gd-carta, #fff); font-size: 1.08rem; font-weight: 700; }
+@keyframes gd-su { from { transform: translateY(1.5rem); opacity: 0; } }
+@media (min-width: 768px) { .gd-foglio { margin: auto; border-radius: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .gd-foglio[open] { animation: none; } }

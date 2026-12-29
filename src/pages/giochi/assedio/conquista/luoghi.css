@@ -1,0 +1,211 @@
+.cq-mappa {
+  position: relative;
+}
+.cq-scroll {
+  touch-action: pan-x pan-y;
+  height: clamp(265px, calc(100dvh - 322px), 820px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.cq-selezione .cq-scroll {
+  height: clamp(165px, calc(100dvh - 548px), 530px);
+}
+.cq-selezione + .cq-scheda {
+  gap: 6px;
+  padding: 10px 14px;
+}
+.cq-selezione + .cq-scheda .cq-piano {
+  gap: 6px;
+}
+.cq-carta {
+  position: relative;
+  width: calc(max(100%, 400px) * var(--scala));
+  aspect-ratio: 2/3;
+  background: url('./regno.webp') center / cover;
+}
+.cq-carta svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cq .cq-carta .cq-pedina {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.cq-pedina b {
+  font:
+    700 16px Georgia,
+    serif;
+  color: #fff4d9;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--casa);
+  border: 2px solid #f6d69d;
+  box-shadow: 0 2px 4px #150b07;
+  border-radius: 50%;
+}
+.cq-pedina[aria-pressed='true'] b {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.cq-pedina small {
+  position: absolute;
+  top: 90%;
+  white-space: nowrap;
+  background: #28160eed;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: white;
+  pointer-events: none;
+}
+.cq-sigillo {
+  width: 17px;
+  height: 25px;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  border: 1px solid #ddb568;
+}
+.cq-zoom {
+  position: absolute;
+  bottom: 5px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+.cq .cq-zoom button:not(.as-btn) {
+  background: #201108e8;
+  font-size: 15px;
+}
+.cq-vie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cq-borgo {
+  aspect-ratio: 2;
+  background: url('./borgo.webp') center top / 100% 300%;
+  display: flex;
+  align-items: end;
+}
+.cq-casa1 {
+  background-image: url('./borgo1.webp');
+}
+.cq-casa2 {
+  background-image: url('./borgo2.webp');
+}
+.cq-casa3 {
+  background-image: url('./borgo3.webp');
+}
+.cq-eta1 {
+  background-position: center;
+}
+.cq-eta2 {
+  background-position: center bottom;
+}
+.cq-borgo {
+  position: relative;
+}
+.cq-borgo .cq-vessillo {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 12%;
+  box-shadow: 0 6px 12px #160c08aa;
+}
+.cq-stagione0 .cq-carta {
+  background-color: #cddde8;
+  background-blend-mode: luminosity;
+}
+.cq-stagione1 .cq-carta {
+  background-color: #66a85555;
+  background-blend-mode: soft-light;
+}
+.cq-stagione2 .cq-carta {
+  background-color: #ffe38666;
+  background-blend-mode: soft-light;
+}
+.cq .cq-riga button {
+  flex-shrink: 0;
+}
+.cq-borgo h1 {
+  width: 100%;
+  background: linear-gradient(transparent, #170c06e8);
+  padding: 30px 12px 10px;
+  font-size: 35px;
+  text-shadow: 0 2px 4px black;
+}
+.cq-lotti,
+.cq-griglia {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.cq-lotti {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cq .cq-lotti button:not(.as-btn) {
+  padding: 5px 1px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  min-height: 48px;
+}
+.cq-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 12px max(12px, env(safe-area-inset-bottom));
+  height: calc(100dvh - 46px - env(safe-area-inset-top));
+  min-height: 530px;
+}
+.cq-tavolo {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--filo);
+}
+.cq-tavolo canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cq .as-btn:disabled {
+  filter: none;
+  opacity: 1;
+  background: #453323;
+  color: #d5c29f;
+  box-shadow: none;
+}
+.cq .cq-borgo .cq-opera:not(.as-btn) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.cq-opera svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1.5px solid #f6d69d;
+  border-radius: 50%;
+  background: #3a2114;
+  color: #ffdf91;
+  box-shadow: 0 2px 5px #150b07;
+}
