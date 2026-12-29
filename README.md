@@ -19,3 +19,7 @@ Si apre su http://localhost:5173.
 npm test
 npm run build
 ```
+
+## Pubblicazione
+
+Quando il gioco entra in `main`, GitHub lo copia nel repo di MyLife e Vercel pubblica il sito. Passano solo `src/pages/giochi/assedio` e la copertina. Il resto di questa copia resta qui.
